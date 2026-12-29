@@ -1,0 +1,26 @@
+manifestVersion: 1
+name: "@mimor/stackchan"
+version: "2026.12.29.1"
+license: MIT
+repository: https://github.com/mimor/swamp-stackchan
+description: |
+  Controls an M5Stack StackChan on its stock firmware over Bluetooth LE, from a
+  Linux host with BlueZ. Turns the head, changes the eyes and the mouth, sets
+  the colour of the LEDs, and plays timed sequences of the three. The DANCE app
+  has to be open on the robot. The robot has no speech, sound or text over
+  Bluetooth, so neither has this extension.
+
+behaviors:
+  - robot.ts
+
+additionalFiles:
+  - README.md
+  - GLOSSARY.md
+  - LICENSE
+
+labels:
+  - stackchan
+  - m5stack
+  - robot
+  - bluetooth
+  - ble

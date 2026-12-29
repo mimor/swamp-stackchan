@@ -1,0 +1,35 @@
+name: CI
+
+# Checks only. CI never talks to a robot and never publishes.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Outside the checkout, for the installer adds itself to a deno.lock.
+      - name: Install Deno
+        working-directory: /tmp
+        run: |
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y --no-modify-path v2.9.9
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+
+      - name: Check formatting
+        run: deno fmt --check
+
+      - name: Lint
+        run: deno lint
+
+      - name: Type-check
+        run: deno check --frozen extensions/
+
+      - name: Test
+        run: deno test --frozen --allow-read --allow-env extensions/
